@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     matchBtn.addEventListener('click', async () => {
         // Cập nhật UI loading
-        matchBtn.innerText = 'Đang phân tích bằng Random Forest... ⏳';
+        matchBtn.innerText = 'Đang xử lý phân tích...';
         matchBtn.disabled = true;
         resultSection.classList.add('hidden');
 
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
-                signal: AbortSignal.timeout(2500) // Timeout 2.5s nếu backend không phản hồi
+                signal: AbortSignal.timeout(2500)
             });
 
             if (response.ok) {
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 3. Hiển thị kết quả lên giao diện
         displayResult(resultData);
-        matchBtn.innerText = 'Ghép cạ ngay 🏓';
+        matchBtn.innerText = 'Phân tích ghép cặp';
         matchBtn.disabled = false;
     });
 
@@ -108,21 +108,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const feedback = [];
         if (diff_skill === 0) {
-            feedback.push("Trình độ tương đồng hoàn hảo! Trận đấu sẽ cực kỳ giằng co và hấp dẫn (nhiều pha bóng bền).");
+            feedback.push("Trình độ tương đồng lý tưởng. Trận đấu có khả năng duy trì các pha bóng bền và cân bằng.");
         } else if (diff_skill === 1) {
-            feedback.push("Trình độ chênh lệch nhẹ, vẫn có thể đánh giao lưu học hỏi rất tốt.");
+            feedback.push("Trình độ chênh lệch ở mức thấp, hoàn toàn phù hợp để giao lưu và học hỏi.");
         } else {
-            feedback.push("Trình độ chênh lệch khá nhiều. Có thể một bên sẽ bị ngợp bóng hoặc bên kia thấy nhàm chán.");
+            feedback.push("Trình độ có khoảng cách đáng kể, có thể ảnh hưởng đến nhịp độ trận đấu.");
         }
 
         if (diff_comp <= 1) {
-            feedback.push("Cả hai có chung mục tiêu ra sân (giải trí hoặc thi đấu), sẽ rất hợp rơ về tâm lý đánh.");
+            feedback.push("Hai người chơi có cùng mục tiêu tiếp cận trận đấu (giải trí hoặc thi đấu).");
         } else if (diff_comp >= 3) {
-            feedback.push("Một người muốn đánh xả stress, một người lại quá máu ăn thua. Dễ xảy ra quạo trên sân!");
+            feedback.push("Mục tiêu tiếp cận trận đấu có sự khác biệt rõ rệt giữa thi đấu tính điểm và giải trí.");
         }
 
         if (diff_stamina >= 2) {
-            feedback.push("Chênh lệch thể lực khá rõ. Đánh lâu có thể một bên sẽ bị đuối sức trước.");
+            feedback.push("Có sự chênh lệch về thể lực khi trận đấu kéo dài.");
         }
 
         return {
@@ -135,20 +135,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function displayResult(data) {
-        resultTitle.innerText = `Kết quả ghép đôi: ${data.person1_name} & ${data.person2_name}`;
+        resultTitle.innerText = `Kết quả phân tích: ${data.person1_name} & ${data.person2_name}`;
         
-        animateValue(matchPercentageEl, 0, data.match_percentage, 1200);
+        animateValue(matchPercentageEl, 0, data.match_percentage, 1000);
 
         if (data.is_match) {
-            matchStatusEl.innerText = 'Lên kèo luôn! Đối cứng đây rồi! 🔥';
+            matchStatusEl.innerText = 'Độ tương thích cao - Phù hợp ghép cặp thi đấu';
             matchStatusEl.className = 'match-status success';
-            document.querySelector('.score-circle').style.borderColor = '#22c55e';
-            matchPercentageEl.style.color = '#22c55e';
+            document.querySelector('.score-circle').style.borderColor = '#16a34a';
+            matchPercentageEl.style.color = '#16a34a';
         } else {
-            matchStatusEl.innerText = 'Kèo này hơi lệch, rủ thêm người đánh cho vui nhé! 😅';
+            matchStatusEl.innerText = 'Độ tương thích thấp - Chưa phải cặp đấu tối ưu';
             matchStatusEl.className = 'match-status fail';
-            document.querySelector('.score-circle').style.borderColor = '#ef4444';
-            matchPercentageEl.style.color = '#ef4444';
+            document.querySelector('.score-circle').style.borderColor = '#dc2626';
+            matchPercentageEl.style.color = '#dc2626';
         }
 
         feedbackListEl.innerHTML = '';
