@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏓 Pickleball Matchmaker - AI Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏓 Pickleball Matchmaker</h1>
+            <p>Tìm "cạ cứng" đánh Pickleball phù hợp bằng thuật toán Trí Tuệ Nhân Tạo (Random Forest).</p>
+        </header>
+
+        <main>
+            <div class="profiles-container">
+                <!-- Person 1 -->
+                <div class="profile-card person-1">
+                    <h2>Người chơi 1</h2>
+                    
+                    <div class="form-group">
+                        <label>Tên</label>
+                        <input type="text" id="p1-name" placeholder="Tên..." value="Hải">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tuổi</label>
+                        <input type="number" id="p1-age" value="28" min="10" max="100">
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Trình độ: <span>Nhập môn <-> Pro</span></label>
+                        <input type="range" id="p1-skill" min="1" max="5" value="3">
+                        <div class="labels"><span>Mới tập (2.0)</span><span>Thợ săn giải (4.5+)</span></div>
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Mục tiêu: <span>Vui vẻ <-> Ăn thua</span></label>
+                        <input type="range" id="p1-comp" min="1" max="5" value="3">
+                        <div class="labels"><span>Ra mồ hôi</span><span>Thi đấu</span></div>
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Thể lực: <span>Yếu <-> Bền bỉ</span></label>
+                        <input type="range" id="p1-stamina" min="1" max="5" value="3">
+                        <div class="labels"><span>Nhanh mệt</span><span>Bao sân</span></div>
+                    </div>
+                </div>
+
+                <!-- Person 2 -->
+                <div class="profile-card person-2">
+                    <h2>Người chơi 2</h2>
+                    
+                    <div class="form-group">
+                        <label>Tên</label>
+                        <input type="text" id="p2-name" placeholder="Tên..." value="Vinh">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tuổi</label>
+                        <input type="number" id="p2-age" value="30" min="10" max="100">
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Trình độ: <span>Nhập môn <-> Pro</span></label>
+                        <input type="range" id="p2-skill" min="1" max="5" value="4">
+                        <div class="labels"><span>Mới tập (2.0)</span><span>Thợ săn giải (4.5+)</span></div>
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Mục tiêu: <span>Vui vẻ <-> Ăn thua</span></label>
+                        <input type="range" id="p2-comp" min="1" max="5" value="4">
+                        <div class="labels"><span>Ra mồ hôi</span><span>Thi đấu</span></div>
+                    </div>
+                    
+                    <div class="form-group slider-group">
+                        <label>Thể lực: <span>Yếu <-> Bền bỉ</span></label>
+                        <input type="range" id="p2-stamina" min="1" max="5" value="3">
+                        <div class="labels"><span>Nhanh mệt</span><span>Bao sân</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="match-btn" class="match-button">Ghép cạ ngay 🏓</button>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="result-section hidden">
+                <h2 id="result-title">Kết quả phân tích</h2>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="match-percentage">0%</span>
+                    </div>
+                </div>
+                
+                <p id="match-status" class="match-status"></p>
+                
+                <div class="feedback-box">
+                    <h3>Góc nhìn từ AI:</h3>
+                    <ul id="feedback-list"></ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+================================================================================
+THÔNG TIN CHI TIẾT VÀ CẤU TRÚC MÔ HÌNH RANDOM FOREST (rf_model_pb.pkl)
+================================================================================
+
+1. TỔNG QUAN VỀ MÔ HÌNH
+ - Loại thuật toán: RandomForestClassifier
+ - Số lượng cây quyết định (n_estimators): 100
+ - Độ sâu tối đa mỗi cây (max_depth): 5
+ - Số đặc trưng đầu vào (n_features_in_): 4
+ - Các lớp nhãn dự đoán (classes_): [0 1] (0: Không hợp, 1: Hợp cạ)
+ - Các tham số chi tiết: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': 5, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 100, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}
+
+2. BẢNG MỨC ĐỘ QUAN TRỌNG CỦA CÁC ĐẶC TRƯNG (FEATURE IMPORTANCES)
+---------------------------------------------------------------------------
+Tên đặc trưng        | Mô tả ý nghĩa                  | Tỉ lệ (%) 
+---------------------------------------------------------------------------
+diff_skill           | Chênh lệch trình độ (1-5)      |  67.79%
+diff_comp            | Chênh lệch tính cạnh tranh/ăn thua |  24.53%
+diff_stamina         | Chênh lệch thể lực             |   3.30%
+diff_age             | Chênh lệch độ tuổi             |   4.37%
+---------------------------------------------------------------------------
+
+3. CÁC TÌNH HUỐNG DỰ ĐOÁN MẪU (TEST PREDICTIONS)
+-------------------------------------------------------------------------------------
+Skill Lệch   | Mục tiêu Lệch   | Thể lực Lệch   | Tuổi Lệch  | Xác suất Hợp   | Kết luận
+-------------------------------------------------------------------------------------
+0            | 0               | 0              | 0          |         98.1% | HỢP CẠ (1)
+0            | 1               | 1              | 5          |         95.5% | HỢP CẠ (1)
+1            | 0               | 1              | 2          |         73.7% | HỢP CẠ (1)
+2            | 0               | 1              | 5          |          3.7% | LỆCH KÈO (0)
+3            | 3               | 3              | 20         |          0.0% | LỆCH KÈO (0)
+-------------------------------------------------------------------------------------
+
+4. CẤU TRÚC CHI TIẾT CÁC CÂY QUYẾT ĐỊNH (DECISION TREES) TRONG MÔ HÌNH
+Dưới đây là luật rẽ nhánh của 5 cây quyết định đầu tiên trong tổng số 100 cây:
+
+======================================================================
+CÂY QUYẾT ĐỊNH SỐ #1 / 100
+======================================================================
+|--- diff_comp <= 2.50
+|   |--- diff_skill <= 0.50
+|   |   |--- diff_stamina <= 1.50
+|   |   |   |--- class: 1.0
+|   |   |--- diff_stamina >  1.50
+|   |   |   |--- diff_comp <= 1.50
+|   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_comp >  1.50
+|   |   |   |   |--- diff_stamina <= 2.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  2.50
+|   |   |   |   |   |--- class: 1.0
+|   |--- diff_skill >  0.50
+|   |   |--- diff_comp <= 1.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_stamina <= 2.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_stamina >  2.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_comp >  1.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_stamina <= 1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|--- diff_comp >  2.50
+|   |--- diff_skill <= 0.50
+|   |   |--- diff_stamina <= 0.50
+|   |   |   |--- diff_age <= 12.50
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_age >  12.50
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  0.50
+|   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |--- diff_stamina <= 1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  3.50
+|   |   |   |   |--- diff_age <= 2.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  2.50
+|   |   |   |   |   |--- class: 0.0
+|   |--- diff_skill >  0.50
+|   |   |--- class: 0.0
+
+
+======================================================================
+CÂY QUYẾT ĐỊNH SỐ #2 / 100
+======================================================================
+|--- diff_stamina <= 1.50
+|   |--- diff_age <= 5.50
+|   |   |--- diff_skill <= 1.50
+|   |   |   |--- diff_age <= 1.50
+|   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_age >  1.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |--- diff_skill >  1.50
+|   |   |   |--- class: 0.0
+|   |--- diff_age >  5.50
+|   |   |--- diff_skill <= 0.50
+|   |   |   |--- diff_comp <= 2.50
+|   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_comp >  2.50
+|   |   |   |   |--- diff_age <= 38.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  38.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |--- diff_skill >  0.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_stamina <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|--- diff_stamina >  1.50
+|   |--- diff_skill <= 0.50
+|   |   |--- diff_stamina <= 3.50
+|   |   |   |--- diff_comp <= 2.50
+|   |   |   |   |--- diff_age <= 29.00
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  29.00
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_comp >  2.50
+|   |   |   |   |--- diff_age <= 7.00
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  7.00
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  3.50
+|   |   |   |--- diff_age <= 5.00
+|   |   |   |   |--- diff_age <= 2.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  2.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_age >  5.00
+|   |   |   |   |--- diff_age <= 27.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  27.50
+|   |   |   |   |   |--- class: 1.0
+|   |--- diff_skill >  0.50
+|   |   |--- diff_skill <= 1.50
+|   |   |   |--- diff_comp <= 1.50
+|   |   |   |   |--- diff_comp <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  1.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_skill >  1.50
+|   |   |   |--- class: 0.0
+
+
+======================================================================
+CÂY QUYẾT ĐỊNH SỐ #3 / 100
+======================================================================
+|--- diff_skill <= 0.50
+|   |--- diff_comp <= 2.50
+|   |   |--- diff_comp <= 1.50
+|   |   |   |--- class: 1.0
+|   |   |--- diff_comp >  1.50
+|   |   |   |--- diff_stamina <= 1.50
+|   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_stamina >  1.50
+|   |   |   |   |--- diff_age <= 31.00
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  31.00
+|   |   |   |   |   |--- class: 0.0
+|   |--- diff_comp >  2.50
+|   |   |--- diff_stamina <= 1.50
+|   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |--- diff_age <= 18.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  18.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  3.50
+|   |   |   |   |--- diff_stamina <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  1.50
+|   |   |   |--- diff_stamina <= 3.50
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_stamina >  3.50
+|   |   |   |   |--- diff_age <= 10.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  10.50
+|   |   |   |   |   |--- class: 0.0
+|--- diff_skill >  0.50
+|   |--- diff_comp <= 1.50
+|   |   |--- diff_stamina <= 1.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_stamina <= 0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_stamina >  0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  1.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_stamina <= 3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|   |--- diff_comp >  1.50
+|   |   |--- diff_skill <= 1.50
+|   |   |   |--- diff_comp <= 2.50
+|   |   |   |   |--- diff_age <= 4.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  4.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  2.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_skill >  1.50
+|   |   |   |--- class: 0.0
+
+
+======================================================================
+CÂY QUYẾT ĐỊNH SỐ #4 / 100
+======================================================================
+|--- diff_comp <= 2.50
+|   |--- diff_skill <= 0.50
+|   |   |--- diff_comp <= 1.50
+|   |   |   |--- class: 1.0
+|   |   |--- diff_comp >  1.50
+|   |   |   |--- diff_age <= 36.50
+|   |   |   |   |--- diff_age <= 12.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  12.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_age >  36.50
+|   |   |   |   |--- diff_age <= 37.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  37.50
+|   |   |   |   |   |--- class: 1.0
+|   |--- diff_skill >  0.50
+|   |   |--- diff_skill <= 1.50
+|   |   |   |--- diff_stamina <= 1.50
+|   |   |   |   |--- diff_age <= 13.00
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_age >  13.00
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_stamina >  1.50
+|   |   |   |   |--- diff_age <= 8.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  8.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_skill >  1.50
+|   |   |   |--- class: 0.0
+|--- diff_comp >  2.50
+|   |--- diff_stamina <= 1.50
+|   |   |--- diff_stamina <= 0.50
+|   |   |   |--- diff_age <= 38.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_age >  38.50
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  0.50
+|   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |--- diff_age <= 33.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  33.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  3.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |--- diff_stamina >  1.50
+|   |   |--- diff_skill <= 0.50
+|   |   |   |--- diff_age <= 3.00
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_age >  3.00
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_skill >  0.50
+|   |   |   |--- class: 0.0
+
+
+======================================================================
+CÂY QUYẾT ĐỊNH SỐ #5 / 100
+======================================================================
+|--- diff_comp <= 1.50
+|   |--- diff_stamina <= 2.50
+|   |   |--- diff_stamina <= 0.50
+|   |   |   |--- diff_comp <= 0.50
+|   |   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  0.50
+|   |   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  0.50
+|   |   |   |--- diff_comp <= 0.50
+|   |   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_comp >  0.50
+|   |   |   |   |--- diff_age <= 37.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  37.50
+|   |   |   |   |   |--- class: 0.0
+|   |--- diff_stamina >  2.50
+|   |   |--- diff_age <= 10.50
+|   |   |   |--- diff_skill <= 1.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_skill >  1.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_age >  10.50
+|   |   |   |--- diff_age <= 24.50
+|   |   |   |   |--- diff_age <= 21.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  21.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_age >  24.50
+|   |   |   |   |--- diff_comp <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_comp >  0.50
+|   |   |   |   |   |--- class: 0.0
+|--- diff_comp >  1.50
+|   |--- diff_comp <= 2.50
+|   |   |--- diff_stamina <= 1.50
+|   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |--- class: 1.0
+|   |   |   |--- diff_skill >  0.50
+|   |   |   |   |--- diff_age <= 2.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  2.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |--- diff_stamina >  1.50
+|   |   |   |--- diff_age <= 37.50
+|   |   |   |   |--- diff_age <= 29.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_age >  29.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_age >  37.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |--- diff_comp >  2.50
+|   |   |--- diff_age <= 6.50
+|   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |--- diff_comp <= 3.50
+|   |   |   |   |   |--- class: 1.0
+|   |   |   |   |--- diff_comp >  3.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_skill >  0.50
+|   |   |   |   |--- class: 0.0
+|   |   |--- diff_age >  6.50
+|   |   |   |--- diff_age <= 33.50
+|   |   |   |   |--- diff_skill <= 0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_skill >  0.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |--- diff_age >  33.50
+|   |   |   |   |--- diff_stamina <= 1.50
+|   |   |   |   |   |--- class: 0.0
+|   |   |   |   |--- diff_stamina >  1.50
+|   |   |   |   |   |--- class: 0.0
+
